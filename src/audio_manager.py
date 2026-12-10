@@ -99,9 +99,4 @@ class AudioManager:
         if os.path.exists(cand2):
             return cand2
 
-        # Try in Dota2Gsi/Audio/
-        cand3 = os.path.join(BASE_DIR, "Dota2Gsi", "Audio", os.path.basename(path))
-        if os.path.exists(cand3):
-            return cand3
-
         return None
