@@ -1,0 +1,4 @@
+PyQt5>=5.15.10
+pygame>=2.6.0
+keyboard>=0.13.5
+pytest>=8.0.0

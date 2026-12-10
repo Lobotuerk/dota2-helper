@@ -1,0 +1,608 @@
+{
+  "heroes": [
+    {
+      "id": "npc_dota_hero_enigma",
+      "name": "Enigma",
+      "abilities": [
+        {
+          "id": "enigma_black_hole",
+          "name": "Black Hole",
+          "cooldowns": [200, 180, 160],
+          "default_cooldown": 160,
+          "is_ultimate": true
+        }
+      ]
+    },
+    {
+      "id": "npc_dota_hero_tidehunter",
+      "name": "Tidehunter",
+      "abilities": [
+        {
+          "id": "tidehunter_ravage",
+          "name": "Ravage",
+          "cooldowns": [150, 150, 150],
+          "default_cooldown": 150,
+          "is_ultimate": true
+        }
+      ]
+    },
+    {
+      "id": "npc_dota_hero_faceless_void",
+      "name": "Faceless Void",
+      "abilities": [
+        {
+          "id": "faceless_void_chronosphere",
+          "name": "Chronosphere",
+          "cooldowns": [160, 150, 140],
+          "default_cooldown": 140,
+          "is_ultimate": true
+        }
+      ]
+    },
+    {
+      "id": "npc_dota_hero_silencer",
+      "name": "Silencer",
+      "abilities": [
+        {
+          "id": "silencer_global_silence",
+          "name": "Global Silence",
+          "cooldowns": [130, 130, 130],
+          "default_cooldown": 130,
+          "is_ultimate": true
+        }
+      ]
+    },
+    {
+      "id": "npc_dota_hero_magnataur",
+      "name": "Magnus",
+      "abilities": [
+        {
+          "id": "magnataur_reverse_polarity",
+          "name": "Reverse Polarity",
+          "cooldowns": [130, 130, 130],
+          "default_cooldown": 130,
+          "is_ultimate": true
+        }
+      ]
+    },
+    {
+      "id": "npc_dota_hero_doom_bringer",
+      "name": "Doom",
+      "abilities": [
+        {
+          "id": "doom_bringer_doom",
+          "name": "Doom",
+          "cooldowns": [140, 140, 140],
+          "default_cooldown": 140,
+          "is_ultimate": true
+        }
+      ]
+    },
+    {
+      "id": "npc_dota_hero_warlock",
+      "name": "Warlock",
+      "abilities": [
+        {
+          "id": "warlock_rain_of_chaos",
+          "name": "Chaotic Offering",
+          "cooldowns": [170, 170, 170],
+          "default_cooldown": 170,
+          "is_ultimate": true
+        }
+      ]
+    },
+    {
+      "id": "npc_dota_hero_disruptor",
+      "name": "Disruptor",
+      "abilities": [
+        {
+          "id": "disruptor_static_storm",
+          "name": "Static Storm",
+          "cooldowns": [90, 80, 70],
+          "default_cooldown": 70,
+          "is_ultimate": true
+        }
+      ]
+    },
+    {
+      "id": "npc_dota_hero_mars",
+      "name": "Mars",
+      "abilities": [
+        {
+          "id": "mars_arena_of_blood",
+          "name": "Arena of Blood",
+          "cooldowns": [90, 90, 90],
+          "default_cooldown": 90,
+          "is_ultimate": true
+        }
+      ]
+    },
+    {
+      "id": "npc_dota_hero_winter_wyvern",
+      "name": "Winter Wyvern",
+      "abilities": [
+        {
+          "id": "winter_wyvern_winters_curse",
+          "name": "Winter's Curse",
+          "cooldowns": [85, 80, 75],
+          "default_cooldown": 75,
+          "is_ultimate": true
+        }
+      ]
+    },
+    {
+      "id": "npc_dota_hero_treant",
+      "name": "Treant Protector",
+      "abilities": [
+        {
+          "id": "treant_overgrowth",
+          "name": "Overgrowth",
+          "cooldowns": [100, 100, 100],
+          "default_cooldown": 100,
+          "is_ultimate": true
+        }
+      ]
+    },
+    {
+      "id": "npc_dota_hero_shadow_shaman",
+      "name": "Shadow Shaman",
+      "abilities": [
+        {
+          "id": "shadow_shaman_mass_serpent_ward",
+          "name": "Mass Serpent Ward",
+          "cooldowns": [130, 120, 110],
+          "default_cooldown": 110,
+          "is_ultimate": true
+        }
+      ]
+    },
+    {
+      "id": "npc_dota_hero_death_prophet",
+      "name": "Death Prophet",
+      "abilities": [
+        {
+          "id": "death_prophet_exorcism",
+          "name": "Exorcism",
+          "cooldowns": [145, 145, 145],
+          "default_cooldown": 145,
+          "is_ultimate": true
+        }
+      ]
+    },
+    {
+      "id": "npc_dota_hero_lion",
+      "name": "Lion",
+      "abilities": [
+        {
+          "id": "lion_finger_of_death",
+          "name": "Finger of Death",
+          "cooldowns": [140, 110, 80],
+          "default_cooldown": 80,
+          "is_ultimate": true
+        }
+      ]
+    },
+    {
+      "id": "npc_dota_hero_lina",
+      "name": "Lina",
+      "abilities": [
+        {
+          "id": "lina_laguna_blade",
+          "name": "Laguna Blade",
+          "cooldowns": [70, 60, 50],
+          "default_cooldown": 50,
+          "is_ultimate": true
+        }
+      ]
+    },
+    {
+      "id": "npc_dota_hero_necrolyte",
+      "name": "Necrophos",
+      "abilities": [
+        {
+          "id": "necrolyte_reapers_scythe",
+          "name": "Reaper's Scythe",
+          "cooldowns": [120, 120, 120],
+          "default_cooldown": 120,
+          "is_ultimate": true
+        }
+      ]
+    },
+    {
+      "id": "npc_dota_hero_ancient_apparition",
+      "name": "Ancient Apparition",
+      "abilities": [
+        {
+          "id": "ancient_apparition_ice_blast",
+          "name": "Ice Blast",
+          "cooldowns": [60, 50, 40],
+          "default_cooldown": 40,
+          "is_ultimate": true
+        }
+      ]
+    },
+    {
+      "id": "npc_dota_hero_queenofpain",
+      "name": "Queen of Pain",
+      "abilities": [
+        {
+          "id": "queenofpain_sonic_wave",
+          "name": "Sonic Wave",
+          "cooldowns": [110, 100, 90],
+          "default_cooldown": 90,
+          "is_ultimate": true
+        }
+      ]
+    },
+    {
+      "id": "npc_dota_hero_phoenix",
+      "name": "Phoenix",
+      "abilities": [
+        {
+          "id": "phoenix_supernova",
+          "name": "Supernova",
+          "cooldowns": [120, 120, 120],
+          "default_cooldown": 120,
+          "is_ultimate": true
+        }
+      ]
+    },
+    {
+      "id": "npc_dota_hero_witch_doctor",
+      "name": "Witch Doctor",
+      "abilities": [
+        {
+          "id": "witch_doctor_death_ward",
+          "name": "Death Ward",
+          "cooldowns": [100, 80, 60],
+          "default_cooldown": 60,
+          "is_ultimate": true
+        }
+      ]
+    },
+    {
+      "id": "npc_dota_hero_puck",
+      "name": "Puck",
+      "abilities": [
+        {
+          "id": "puck_dream_coil",
+          "name": "Dream Coil",
+          "cooldowns": [80, 75, 70],
+          "default_cooldown": 70,
+          "is_ultimate": true
+        }
+      ]
+    },
+    {
+      "id": "npc_dota_hero_earthshaker",
+      "name": "Earthshaker",
+      "abilities": [
+        {
+          "id": "earthshaker_echo_slam",
+          "name": "Echo Slam",
+          "cooldowns": [150, 130, 110],
+          "default_cooldown": 110,
+          "is_ultimate": true
+        }
+      ]
+    },
+    {
+      "id": "npc_dota_hero_kunkka",
+      "name": "Kunkka",
+      "abilities": [
+        {
+          "id": "kunkka_ghostship",
+          "name": "Ghostship",
+          "cooldowns": [80, 70, 60],
+          "default_cooldown": 60,
+          "is_ultimate": true
+        }
+      ]
+    },
+    {
+      "id": "npc_dota_hero_juggernaut",
+      "name": "Juggernaut",
+      "abilities": [
+        {
+          "id": "juggernaut_omni_slash",
+          "name": "Omnislash",
+          "cooldowns": [130, 130, 130],
+          "default_cooldown": 130,
+          "is_ultimate": true
+        }
+      ]
+    },
+    {
+      "id": "npc_dota_hero_weaver",
+      "name": "Weaver",
+      "abilities": [
+        {
+          "id": "weaver_time_lapse",
+          "name": "Time Lapse",
+          "cooldowns": [70, 55, 40],
+          "default_cooldown": 40,
+          "is_ultimate": true
+        }
+      ]
+    },
+    {
+      "id": "npc_dota_hero_slark",
+      "name": "Slark",
+      "abilities": [
+        {
+          "id": "slark_shadow_dance",
+          "name": "Shadow Dance",
+          "cooldowns": [75, 65, 55],
+          "default_cooldown": 55,
+          "is_ultimate": true
+        }
+      ]
+    },
+    {
+      "id": "npc_dota_hero_pudge",
+      "name": "Pudge",
+      "abilities": [
+        {
+          "id": "pudge_dismember",
+          "name": "Dismember",
+          "cooldowns": [30, 27, 24],
+          "default_cooldown": 24,
+          "is_ultimate": true
+        }
+      ]
+    },
+    {
+      "id": "npc_dota_hero_invoker",
+      "name": "Invoker",
+      "abilities": [
+        {
+          "id": "invoker_sun_strike",
+          "name": "Cataclysm / Sun Strike",
+          "cooldowns": [90, 90, 90],
+          "default_cooldown": 90,
+          "is_ultimate": true
+        },
+        {
+          "id": "invoker_chaos_meteor",
+          "name": "Chaos Meteor",
+          "cooldowns": [55, 55, 55],
+          "default_cooldown": 55,
+          "is_ultimate": false
+        }
+      ]
+    },
+    {
+      "id": "npc_dota_hero_sand_king",
+      "name": "Sand King",
+      "abilities": [
+        {
+          "id": "sandking_epicenter",
+          "name": "Epicenter",
+          "cooldowns": [120, 110, 100],
+          "default_cooldown": 100,
+          "is_ultimate": true
+        }
+      ]
+    },
+    {
+      "id": "npc_dota_hero_beastmaster",
+      "name": "Beastmaster",
+      "abilities": [
+        {
+          "id": "beastmaster_primal_roar",
+          "name": "Primal Roar",
+          "cooldowns": [90, 80, 70],
+          "default_cooldown": 70,
+          "is_ultimate": true
+        }
+      ]
+    },
+    {
+      "id": "npc_dota_hero_sven",
+      "name": "Sven",
+      "abilities": [
+        {
+          "id": "sven_gods_strength",
+          "name": "God's Strength",
+          "cooldowns": [110, 110, 110],
+          "default_cooldown": 110,
+          "is_ultimate": true
+        }
+      ]
+    },
+    {
+      "id": "npc_dota_hero_wraith_king",
+      "name": "Wraith King",
+      "abilities": [
+        {
+          "id": "skeleton_king_reincarnation",
+          "name": "Reincarnation",
+          "cooldowns": [180, 150, 120],
+          "default_cooldown": 120,
+          "is_ultimate": true
+        }
+      ]
+    },
+    {
+      "id": "npc_dota_hero_omniknight",
+      "name": "Omniknight",
+      "abilities": [
+        {
+          "id": "omniknight_guardian_angel",
+          "name": "Guardian Angel",
+          "cooldowns": [120, 110, 100],
+          "default_cooldown": 100,
+          "is_ultimate": true
+        }
+      ]
+    },
+    {
+      "id": "npc_dota_hero_legion_commander",
+      "name": "Legion Commander",
+      "abilities": [
+        {
+          "id": "legion_commander_duel",
+          "name": "Duel",
+          "cooldowns": [50, 50, 50],
+          "default_cooldown": 50,
+          "is_ultimate": true
+        }
+      ]
+    },
+    {
+      "id": "npc_dota_hero_zuus",
+      "name": "Zeus",
+      "abilities": [
+        {
+          "id": "zuus_thundergods_wrath",
+          "name": "Thundergod's Wrath",
+          "cooldowns": [130, 125, 120],
+          "default_cooldown": 120,
+          "is_ultimate": true
+        }
+      ]
+    },
+    {
+      "id": "npc_dota_hero_nevermore",
+      "name": "Shadow Fiend",
+      "abilities": [
+        {
+          "id": "nevermore_requiem",
+          "name": "Requiem of Souls",
+          "cooldowns": [120, 110, 100],
+          "default_cooldown": 100,
+          "is_ultimate": true
+        }
+      ]
+    },
+    {
+      "id": "npc_dota_hero_axe",
+      "name": "Axe",
+      "abilities": [
+        {
+          "id": "axe_culling_blade",
+          "name": "Culling Blade",
+          "cooldowns": [100, 85, 70],
+          "default_cooldown": 70,
+          "is_ultimate": true
+        }
+      ]
+    },
+    {
+      "id": "npc_dota_hero_snapfire",
+      "name": "Snapfire",
+      "abilities": [
+        {
+          "id": "snapfire_mortimer_kisses",
+          "name": "Mortimer Kisses",
+          "cooldowns": [120, 110, 100],
+          "default_cooldown": 100,
+          "is_ultimate": true
+        }
+      ]
+    },
+    {
+      "id": "npc_dota_hero_dawnbreaker",
+      "name": "Dawnbreaker",
+      "abilities": [
+        {
+          "id": "dawnbreaker_solar_guardian",
+          "name": "Solar Guardian",
+          "cooldowns": [120, 110, 100],
+          "default_cooldown": 100,
+          "is_ultimate": true
+        }
+      ]
+    },
+    {
+      "id": "npc_dota_hero_muerta",
+      "name": "Muerta",
+      "abilities": [
+        {
+          "id": "muerta_pierce_the_veil",
+          "name": "Pierce the Veil",
+          "cooldowns": [75, 60, 45],
+          "default_cooldown": 45,
+          "is_ultimate": true
+        }
+      ]
+    },
+    {
+      "id": "npc_dota_hero_primal_beast",
+      "name": "Primal Beast",
+      "abilities": [
+        {
+          "id": "primal_beast_pulverize",
+          "name": "Pulverize",
+          "cooldowns": [40, 36, 32],
+          "default_cooldown": 32,
+          "is_ultimate": true
+        }
+      ]
+    },
+    {
+      "id": "npc_dota_hero_marci",
+      "name": "Marci",
+      "abilities": [
+        {
+          "id": "marci_unleash",
+          "name": "Unleash",
+          "cooldowns": [100, 80, 60],
+          "default_cooldown": 60,
+          "is_ultimate": true
+        }
+      ]
+    },
+    {
+      "id": "npc_dota_hero_kez",
+      "name": "Kez",
+      "abilities": [
+        {
+          "id": "kez_raptor_dance",
+          "name": "Raptor Dance",
+          "cooldowns": [100, 80, 60],
+          "default_cooldown": 60,
+          "is_ultimate": true
+        }
+      ]
+    },
+    {
+      "id": "npc_dota_hero_ringmaster",
+      "name": "Ringmaster",
+      "abilities": [
+        {
+          "id": "ringmaster_wheel_of_wonder",
+          "name": "Wheel of Wonder",
+          "cooldowns": [90, 80, 70],
+          "default_cooldown": 70,
+          "is_ultimate": true
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "item_black_king_bar",
+      "name": "Black King Bar",
+      "cooldown": 90,
+      "durations": [9, 8, 7, 6],
+      "is_bkb": true
+    },
+    {
+      "id": "buyback",
+      "name": "Buyback",
+      "cooldown": 480,
+      "is_buyback": true
+    },
+    {
+      "id": "item_refresher",
+      "name": "Refresher Orb",
+      "cooldown": 180
+    },
+    {
+      "id": "item_aeon_disk",
+      "name": "Aeon Disk",
+      "cooldown": 165
+    }
+  ]
+}

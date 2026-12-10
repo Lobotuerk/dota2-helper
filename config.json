@@ -1,0 +1,161 @@
+{
+    "gsi_host": "0.0.0.0",
+    "gsi_port": 13099,
+    "volume_percent": 70,
+    "muted": false,
+    "overlay_position": [
+        100,
+        100
+    ],
+    "overlay_visible": true,
+    "click_through": false,
+    "compact_mode": false,
+    "hotkey_rosh": "insert",
+    "hotkey_radiant_torm": "f13",
+    "hotkey_dire_torm": "f14",
+    "hotkey_chat_announce": "f22",
+    "hotkey_mute": "m",
+    "hotkey_show_hide": "home",
+    "hotkey_lock_overlay": "ctrl+l",
+    "enemy_heroes": [
+        "npc_dota_hero_enigma",
+        "npc_dota_hero_tidehunter",
+        "npc_dota_hero_faceless_void",
+        "npc_dota_hero_silencer",
+        "npc_dota_hero_magnataur"
+    ],
+    "timers": [
+        {
+            "name": "Lotus Pool",
+            "enabled": true,
+            "interval_seconds": 180,
+            "offset_seconds": 180,
+            "remind_at_seconds": 20,
+            "start_after_seconds": 120,
+            "stop_after_seconds": null,
+            "audio_file": "audio/Lotus Pool.mp3",
+            "is_interval": true,
+            "visual_alert": true
+        },
+        {
+            "name": "Wisdom Rune",
+            "enabled": true,
+            "interval_seconds": 420,
+            "offset_seconds": 420,
+            "remind_at_seconds": 45,
+            "start_after_seconds": 300,
+            "stop_after_seconds": 2700,
+            "audio_file": "audio/Wisdom rune.mp3",
+            "is_interval": true,
+            "visual_alert": true
+        },
+        {
+            "name": "Power Rune",
+            "enabled": true,
+            "interval_seconds": 120,
+            "offset_seconds": 360,
+            "remind_at_seconds": 15,
+            "start_after_seconds": 300,
+            "stop_after_seconds": 1200,
+            "audio_file": "audio/Power rune.mp3",
+            "is_interval": true,
+            "visual_alert": true
+        },
+        {
+            "name": "Bounty Rune",
+            "enabled": true,
+            "interval_seconds": 180,
+            "offset_seconds": 180,
+            "remind_at_seconds": 20,
+            "start_after_seconds": 120,
+            "stop_after_seconds": 1800,
+            "audio_file": "audio/Bounty.mp3",
+            "is_interval": true,
+            "visual_alert": true
+        },
+        {
+            "name": "Stack Camp",
+            "enabled": true,
+            "interval_seconds": 60,
+            "offset_seconds": 60,
+            "remind_at_seconds": 17,
+            "start_after_seconds": 60,
+            "stop_after_seconds": 1800,
+            "audio_file": "audio/Stack.mp3",
+            "is_interval": true,
+            "visual_alert": true
+        },
+        {
+            "name": "Pull Camp (15s)",
+            "enabled": false,
+            "interval_seconds": 60,
+            "offset_seconds": 15,
+            "remind_at_seconds": 5,
+            "start_after_seconds": 60,
+            "stop_after_seconds": 1200,
+            "audio_file": "audio/Pull.mp3",
+            "is_interval": true,
+            "visual_alert": false
+        },
+        {
+            "name": "Tier 1 Neutrals",
+            "enabled": true,
+            "interval_seconds": 420,
+            "offset_seconds": 420,
+            "remind_at_seconds": 45,
+            "start_after_seconds": 300,
+            "stop_after_seconds": 435,
+            "audio_file": "audio/Tier 1s.mp3",
+            "is_interval": false,
+            "visual_alert": true
+        },
+        {
+            "name": "Tier 2 Neutrals",
+            "enabled": true,
+            "interval_seconds": 1020,
+            "offset_seconds": 1020,
+            "remind_at_seconds": 15,
+            "start_after_seconds": 960,
+            "stop_after_seconds": 1080,
+            "audio_file": "audio/Tier 2s.mp3",
+            "is_interval": false,
+            "visual_alert": true
+        },
+        {
+            "name": "Tier 3 Neutrals",
+            "enabled": true,
+            "interval_seconds": 1620,
+            "offset_seconds": 1620,
+            "remind_at_seconds": 15,
+            "start_after_seconds": 1560,
+            "stop_after_seconds": 1680,
+            "audio_file": "audio/Tier 3s.mp3",
+            "is_interval": false,
+            "visual_alert": true
+        },
+        {
+            "name": "Tier 4 Neutrals",
+            "enabled": true,
+            "interval_seconds": 2220,
+            "offset_seconds": 2220,
+            "remind_at_seconds": 30,
+            "start_after_seconds": 2100,
+            "stop_after_seconds": 2280,
+            "audio_file": "audio/Tier 4s.mp3",
+            "is_interval": false,
+            "visual_alert": true
+        },
+        {
+            "name": "Tier 5 Neutrals",
+            "enabled": true,
+            "interval_seconds": 3600,
+            "offset_seconds": 3600,
+            "remind_at_seconds": 30,
+            "start_after_seconds": 3540,
+            "stop_after_seconds": 3660,
+            "audio_file": "audio/Tier 5s.mp3",
+            "is_interval": false,
+            "visual_alert": true
+        }
+    ]
+}
