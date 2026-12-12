@@ -1,5 +1,6 @@
 """
 Tactical Vision & Dewarding Advisor for Dota 2 Helper.
+Uses the Data-Driven K=11 Unsupervised Objective Catalog (Patch 7.42a).
 Implements two production dewarding modes:
 1. Macro-Navigation: "Where on the map should I go to deward?" (Global Objective Ranking)
 2. Micro-Assistance: "I am currently at X, which exact cliff should I sentry?" (Local Spot Advice)
@@ -9,75 +10,113 @@ import math
 from typing import Dict, List, Tuple, Optional, Any
 
 
-# 8 Canonical Strategic Objectives on Patch 7.42a:
-# (center_cell_x, center_cell_y, radius_cells, primary_cliff_name, primary_world_x, primary_world_y)
-TACTICAL_OBJECTIVES = {
-    'Roshan Pit & Twin Gate (North)': {
-        'cell': (85.0, 175.0, 22.0),
-        'world': (-5504.0, 6016.0),
+# 11 Data-Driven Unsupervised Tactical Objectives on Patch 7.42a (Discovered from Pro Replays):
+UNSUPERVISED_TACTICAL_OBJECTIVES = {
+    'Bot River & Power Rune': {
+        'world': (1401.0, -2391.0),
+        'radius': 1758.0,
         'cliffs': [
-            {'name': 'Roshan North Cliff', 'world_x': -5632.0, 'world_y': 6144.0},
-            {'name': 'Twin Gate Highground', 'world_x': -5248.0, 'world_y': 5888.0}
+            {'name': 'Bot River Cliff', 'world_x': 1408.0, 'world_y': -1408.0},
+            {'name': 'Dire Mid Ramp', 'world_x': 1152.0, 'world_y': -1152.0},
+            {'name': 'Radiant Mid Approach', 'world_x': 768.0, 'world_y': -2560.0}
+        ]
+    },
+    'Mid Lane River Crossing': {
+        'world': (-8.0, -42.0),
+        'radius': 1770.0,
+        'cliffs': [
+            {'name': 'Radiant Mid Highground', 'world_x': -640.0, 'world_y': -640.0},
+            {'name': 'Dire Mid Highground', 'world_x': 640.0, 'world_y': 640.0},
+            {'name': 'River Power Rune Sprout', 'world_x': 0.0, 'world_y': 0.0}
+        ]
+    },
+    'Top River & Power Rune': {
+        'world': (-2162.0, 1727.0),
+        'radius': 1664.0,
+        'cliffs': [
+            {'name': 'Top River Highground', 'world_x': -1408.0, 'world_y': 1408.0},
+            {'name': 'Radiant Mid Cliff', 'world_x': -1152.0, 'world_y': 1152.0},
+            {'name': 'Roshan Approach River', 'world_x': -2432.0, 'world_y': 2048.0}
+        ]
+    },
+    'Radiant Safe Lane Camp Block': {
+        'world': (2836.0, -6785.0),
+        'radius': 2195.0,
+        'cliffs': [
+            {'name': 'Radiant Pull Camp Cliff', 'world_x': 2560.0, 'world_y': -6656.0},
+            {'name': 'Tier 1 Tree Line Watch', 'world_x': 3072.0, 'world_y': -6912.0},
+            {'name': 'Side Road Lookout', 'world_x': 2816.0, 'world_y': -6400.0}
         ]
     },
     'Dire Triangle & Tormentor': {
-        'cell': (162.0, 140.0, 20.0),
-        'world': (4352.0, 1536.0),
+        'world': (4791.0, 889.0),
+        'radius': 2557.0,
         'cliffs': [
             {'name': 'Ancient Camp Pillar', 'world_x': 4608.0, 'world_y': 768.0},
-            {'name': 'Tormentor Gate Ramp', 'world_x': 4096.0, 'world_y': 1792.0}
+            {'name': 'Tormentor Gate Ramp', 'world_x': 4096.0, 'world_y': 1792.0},
+            {'name': 'Triangle Entrance Hill', 'world_x': 5120.0, 'world_y': 1024.0}
+        ]
+    },
+    'South Lotus Pool & Tormentor': {
+        'world': (5761.0, -3869.0),
+        'radius': 2209.0,
+        'cliffs': [
+            {'name': 'South River Corner Cliff', 'world_x': 6240.0, 'world_y': -5040.0},
+            {'name': 'Lotus Pool Lookout', 'world_x': 5888.0, 'world_y': -5760.0},
+            {'name': 'Dire Tormentor Boundary', 'world_x': 5376.0, 'world_y': -4096.0}
+        ]
+    },
+    'Dire Safe Lane Outpost': {
+        'world': (-2542.0, 6901.0),
+        'radius': 2182.0,
+        'cliffs': [
+            {'name': 'Dire Pull Camp Watch', 'world_x': -2688.0, 'world_y': 6784.0},
+            {'name': 'Twin Gate Highground', 'world_x': -2304.0, 'world_y': 7168.0},
+            {'name': 'Tier 1 Tree Line Pillar', 'world_x': -2816.0, 'world_y': 6528.0}
+        ]
+    },
+    'Radiant Main Jungle': {
+        'world': (-4948.0, -1127.0),
+        'radius': 2568.0,
+        'cliffs': [
+            {'name': 'Main Camp Ward Pillar', 'world_x': -4480.0, 'world_y': -1152.0},
+            {'name': 'Tier 2 Jungle Cliff', 'world_x': -4736.0, 'world_y': -1408.0},
+            {'name': 'Outpost Approach', 'world_x': -5120.0, 'world_y': -896.0}
+        ]
+    },
+    'Dire Main Jungle': {
+        'world': (655.0, 3713.0),
+        'radius': 2164.0,
+        'cliffs': [
+            {'name': 'Main Camp Ward Hill', 'world_x': 768.0, 'world_y': 3840.0},
+            {'name': 'Tier 2 Approach Cliff', 'world_x': 512.0, 'world_y': 3584.0},
+            {'name': 'Dire Secret Shop Hill', 'world_x': 1024.0, 'world_y': 3968.0}
+        ]
+    },
+    'North Roshan Pit & Twin Gate': {
+        'world': (-5545.0, 3530.0),
+        'radius': 2026.0,
+        'cliffs': [
+            {'name': 'Roshan North Cliff', 'world_x': -5632.0, 'world_y': 6144.0},
+            {'name': 'Pit Entrance Watch', 'world_x': -5376.0, 'world_y': 3456.0},
+            {'name': 'Twin Gate Ramp', 'world_x': -5760.0, 'world_y': 3712.0}
         ]
     },
     'Radiant Triangle & Tormentor': {
-        'cell': (110.0, 92.0, 20.0),
-        'world': (-2304.0, -4608.0),
+        'world': (-1408.0, -4743.0),
+        'radius': 2310.0,
         'cliffs': [
             {'name': 'Ancient Camp Pillar', 'world_x': -2176.0, 'world_y': -4480.0},
-            {'name': 'Highground Ward Hill', 'world_x': -2560.0, 'world_y': -4864.0}
-        ]
-    },
-    'Mid River & Top Power Rune': {
-        'cell': (118.0, 138.0, 18.0),
-        'world': (-1280.0, 1280.0),
-        'cliffs': [
-            {'name': 'Top River Highground', 'world_x': -1408.0, 'world_y': 1408.0},
-            {'name': 'Radiant Mid Cliff', 'world_x': -1152.0, 'world_y': 1152.0}
-        ]
-    },
-    'Mid River & Bot Power Rune': {
-        'cell': (138.0, 118.0, 18.0),
-        'world': (1280.0, -1280.0),
-        'cliffs': [
-            {'name': 'Bot River Cliff', 'world_x': 1408.0, 'world_y': -1408.0},
-            {'name': 'Dire Mid Ramp', 'world_x': 1152.0, 'world_y': -1152.0}
-        ]
-    },
-    'Dire Main Jungle (East)': {
-        'cell': (148.0, 160.0, 22.0),
-        'world': (2560.0, 4096.0),
-        'cliffs': [
-            {'name': 'Main Camp Ward Hill', 'world_x': 2688.0, 'world_y': 4224.0},
-            {'name': 'Tier 2 Approach Cliff', 'world_x': 2304.0, 'world_y': 3840.0}
-        ]
-    },
-    'Radiant Main Jungle (West)': {
-        'cell': (92.0, 118.0, 22.0),
-        'world': (-4608.0, -1280.0),
-        'cliffs': [
-            {'name': 'Main Camp Ward Pillar', 'world_x': -4480.0, 'world_y': -1152.0},
-            {'name': 'Tier 2 Jungle Cliff', 'world_x': -4736.0, 'world_y': -1408.0}
-        ]
-    },
-    'Lotus Pool & Tormentor (South)': {
-        'cell': (175.0, 85.0, 22.0),
-        'world': (6016.0, -5504.0),
-        'cliffs': [
-            {'name': 'South River Corner Cliff', 'world_x': 6240.0, 'world_y': -5040.0},
-            {'name': 'Lotus Pool Lookout', 'world_x': 5888.0, 'world_y': -5760.0}
+            {'name': 'Highground Ward Hill', 'world_x': -2560.0, 'world_y': -4864.0},
+            {'name': 'Tormentor Gate Ramp', 'world_x': -1280.0, 'world_y': -4608.0}
         ]
     }
 }
 
+
+
+# Backwards-compatibility alias
+TACTICAL_OBJECTIVES = UNSUPERVISED_TACTICAL_OBJECTIVES
 
 class DewardAdvisor:
     """
@@ -101,19 +140,16 @@ class DewardAdvisor:
         if allied_team not in ['radiant', 'dire']:
             allied_team = 'radiant'
 
-        # Check player hero location
         hero_x = hero_data.get('xpos')
         hero_y = hero_data.get('ypos')
         player_pos = (float(hero_x), float(hero_y)) if hero_x is not None and hero_y is not None else None
 
-        # Count living towers
         rad_b = buildings_data.get('radiant', {})
         dire_b = buildings_data.get('dire', {})
         rad_towers = sum(1 for k, v in rad_b.items() if 'tower' in k and v.get('health', 0) > 0)
         dire_towers = sum(1 for k, v in dire_b.items() if 'tower' in k and v.get('health', 0) > 0)
         if not rad_b and not dire_b:
-            rad_towers = 11
-            dire_towers = 11
+            rad_towers, dire_towers = 11, 11
 
         allied_towers = rad_towers if allied_team == 'radiant' else dire_towers
         enemy_towers = dire_towers if allied_team == 'radiant' else rad_towers
@@ -121,11 +157,11 @@ class DewardAdvisor:
         # Patch 7.42a Day/Night Cycle
         minute = max(0, clock_time // 60)
         is_daytime = (minute // 5) % 2 == 0
-        active_roshan_pit = 'Lotus Pool & Tormentor (South)' if is_daytime else 'Roshan Pit & Twin Gate (North)'
+        active_roshan_pit = 'South Lotus Pool & Tormentor' if is_daytime else 'North Roshan Pit & Twin Gate'
 
-        # Calculate P(Vision) for all 8 objectives
+        # Score all 11 Data-Driven Objectives
         objective_scores = []
-        for name, info in TACTICAL_OBJECTIVES.items():
+        for name, info in UNSUPERVISED_TACTICAL_OBJECTIVES.items():
             base_prob = 0.20
 
             # Time and Day/Night Roshan weighting
@@ -137,15 +173,14 @@ class DewardAdvisor:
             # Triangle and Tower momentum weighting
             if 'Triangle' in name:
                 if 'Dire' in name and allied_team == 'radiant' and allied_towers >= enemy_towers:
-                    base_prob += 0.45 # Invading Dire Triangle
+                    base_prob += 0.45
                 elif 'Radiant' in name and allied_team == 'dire' and allied_towers >= enemy_towers:
-                    base_prob += 0.45 # Invading Radiant Triangle
+                    base_prob += 0.45
                 elif 'Radiant' in name and allied_team == 'radiant' and allied_towers < enemy_towers:
-                    base_prob += 0.35 # Defending own Triangle
+                    base_prob += 0.35
                 elif 'Dire' in name and allied_team == 'dire' and allied_towers < enemy_towers:
-                    base_prob += 0.35 # Defending own Triangle
+                    base_prob += 0.35
 
-            # Ward restock burst timing (every 135s)
             restock_bonus = 0.10 if (clock_time % 135) < 45 else 0.0
             prob = min(0.95, max(0.05, base_prob + restock_bonus))
 
@@ -153,6 +188,7 @@ class DewardAdvisor:
                 'name': name,
                 'p_vision': prob,
                 'world': info['world'],
+                'radius': info['radius'],
                 'cliffs': info['cliffs']
             })
 
@@ -174,7 +210,7 @@ class DewardAdvisor:
             for item in objective_scores:
                 ox, oy = item['world']
                 dist_units = math.hypot(px - ox, py - oy)
-                if dist_units <= 2500.0:
+                if dist_units <= item['radius']:
                     p_vis = item['p_vision']
                     if p_vis >= 0.50:
                         action = "DEWARD_NOW"
