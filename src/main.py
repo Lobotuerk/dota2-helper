@@ -3,6 +3,13 @@ Main Entry Point for Dota 2 Helper.
 Orchestrates GSI Server, Timer Engine, Overlay HUD, Settings GUI, Audio, and Global Hotkeys.
 """
 
+import os
+import sys
+
+# Ensure project root is in sys.path regardless of execution method
+_project_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if _project_root not in sys.path:
+    sys.path.insert(0, _project_root)
 import argparse
 import logging
 import os
@@ -20,6 +27,7 @@ from src.timer_engine import TimerEngine
 from src.gsi_server import GSIServer
 from src.overlay import OverlayWindow
 from src.settings_ui import SettingsWindow
+from src.deward_advisor import DewardAdvisor
 
 logging.basicConfig(
     level=logging.INFO,
@@ -47,6 +55,7 @@ class Dota2HelperApp:
             muted=self.config.muted
         )
         self.engine = TimerEngine(self.config)
+        self.deward_advisor = DewardAdvisor()
 
         # 2. Initialize UI
         self.overlay = OverlayWindow(self.cfg_mgr, self.engine, self.hero_db)
@@ -80,6 +89,7 @@ class Dota2HelperApp:
         self.gsi_server.signals.clock_time_updated.connect(self._on_clock_time_updated)
         self.gsi_server.signals.game_state_changed.connect(self._on_game_state_changed)
         self.gsi_server.signals.enemy_heroes_detected.connect(self._on_enemy_heroes_detected)
+        self.gsi_server.signals.data_received.connect(self._on_gsi_data_received)
 
         # Timer Engine -> Audio Alerts
         self.engine.signals.audio_alert.connect(self._on_audio_alert)
@@ -151,6 +161,13 @@ class Dota2HelperApp:
 
         self.tray.setContextMenu(menu)
         self.tray.show()
+
+    def _on_gsi_data_received(self, data: dict) -> None:
+        try:
+            advice = self.deward_advisor.evaluate_gsi_payload(data)
+            self.overlay.update_deward_advice(advice)
+        except Exception as e:
+            logger.debug(f"Error processing deward advice: {e}")
 
     def _on_clock_time_updated(self, clock_time: int, daytime: bool, nightstalker: bool) -> None:
         self.overlay.set_gsi_status(True)

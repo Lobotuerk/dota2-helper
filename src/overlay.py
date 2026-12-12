@@ -308,6 +308,46 @@ class OverlayWindow(QWidget):
         self.lbl_next_objectives = QLabel("Next: Lotus 03:00 | Wisdom 07:00 | Power 06:00", self)
         self.lbl_next_objectives.setStyleSheet("color: #94a3b8; font-size: 11px;")
         frame_layout.addWidget(self.lbl_next_objectives)
+        # 3.5. Tactical Dewarding Advisor Section (Macro & Micro Modes)
+        self.deward_frame = QFrame(self)
+        self.deward_frame.setObjectName("DewardAdvisorFrame")
+        self.deward_frame.setStyleSheet("""
+            QFrame#DewardAdvisorFrame {
+                background: rgba(15, 23, 42, 0.75);
+                border: 1px solid rgba(56, 189, 248, 0.35);
+                border-radius: 6px;
+            }
+        """)
+        deward_layout = QVBoxLayout(self.deward_frame)
+        deward_layout.setContentsMargins(6, 4, 6, 4)
+        deward_layout.setSpacing(4)
+
+        deward_header = QHBoxLayout()
+        self.lbl_deward_title = QLabel("👁️ Dewarding Advisor", self)
+        self.lbl_deward_title.setStyleSheet("font-size: 11px; font-weight: bold; color: #38bdf8;")
+        self.btn_deward_chat = QPushButton("Chat", self)
+        self.btn_deward_chat.setToolTip("Send deward advice to team chat")
+        self.btn_deward_chat.setFixedSize(40, 20)
+        self.btn_deward_chat.setStyleSheet("background: #0369a1; color: white; border-radius: 3px; font-size: 10px; font-weight: bold;")
+        self.btn_deward_chat.clicked.connect(self._announce_deward_advice)
+
+        deward_header.addWidget(self.lbl_deward_title)
+        deward_header.addStretch()
+        deward_header.addWidget(self.btn_deward_chat)
+        deward_layout.addLayout(deward_header)
+
+        # Mode 1: Macro Rotation Target
+        self.lbl_deward_macro = QLabel("🧭 Rotate: Calculating best objective...", self)
+        self.lbl_deward_macro.setStyleSheet("font-size: 11px; color: #38bdf8;")
+        deward_layout.addWidget(self.lbl_deward_macro)
+
+        # Mode 2: Micro Sentry Advice (Local)
+        self.lbl_deward_micro = QLabel("📍 Local: No active objective nearby", self)
+        self.lbl_deward_micro.setStyleSheet("font-size: 11px; color: #94a3b8;")
+        deward_layout.addWidget(self.lbl_deward_micro)
+
+        frame_layout.addWidget(self.deward_frame)
+
 
         # 4. Enemy Cooldowns Section
         self.enemy_heroes_container = QVBoxLayout()
@@ -496,6 +536,58 @@ class OverlayWindow(QWidget):
 
     def _announce_roshan(self) -> None:
         msg = self.engine.format_roshan_chat_announcement()
+        self.chat_announcement_requested.emit(msg)
+
+    def update_deward_advice(self, advice: dict) -> None:
+        """Update Tactical Dewarding Advisor UI with live Macro and Micro advice."""
+        self._current_deward_advice = advice
+        macro = advice.get('macro_target')
+        micro = advice.get('local_micro')
+
+        # Update Mode 1 (Macro Target)
+        if macro:
+            self.lbl_deward_macro.setText(f"🧭 {macro.get('hud_callout', '')}")
+            self.lbl_deward_macro.setToolTip(f"Primary Sentry Cliff: {macro.get('primary_cliff', '')}")
+
+        # Update Mode 2 (Local Micro Advice)
+        if micro:
+            action = micro.get('action')
+            if action == 'DEWARD_NOW':
+                self.lbl_deward_micro.setText(f"🎯 {micro.get('hud_message', '')}")
+                self.lbl_deward_micro.setStyleSheet("font-size: 11px; color: #4ade80; font-weight: bold;")
+                self.deward_frame.setStyleSheet("""
+                    QFrame#DewardAdvisorFrame {
+                        background: rgba(22, 101, 52, 0.40);
+                        border: 1px solid #22c55e;
+                        border-radius: 6px;
+                    }
+                """)
+            else:
+                self.lbl_deward_micro.setText(f"🛡️ {micro.get('hud_message', '')}")
+                self.lbl_deward_micro.setStyleSheet("font-size: 11px; color: #94a3b8;")
+                self.deward_frame.setStyleSheet("""
+                    QFrame#DewardAdvisorFrame {
+                        background: rgba(15, 23, 42, 0.75);
+                        border: 1px solid rgba(56, 189, 248, 0.35);
+                        border-radius: 6px;
+                    }
+                """)
+        else:
+            self.lbl_deward_micro.setText("📍 Local: No active objective nearby")
+            self.lbl_deward_micro.setStyleSheet("font-size: 11px; color: #64748b;")
+
+    def _announce_deward_advice(self) -> None:
+        """Emit chat announcement for dewarding advice."""
+        if not hasattr(self, '_current_deward_advice') or not self._current_deward_advice:
+            return
+        micro = self._current_deward_advice.get('local_micro')
+        macro = self._current_deward_advice.get('macro_target')
+        if micro and micro.get('action') == 'DEWARD_NOW':
+            msg = f"Deward Alert: Enemy vision suspected at {micro.get('objective')}! Sentry cliff: {micro.get('cliff_name')}"
+        elif macro:
+            msg = f"Deward Rotation Target: {macro.get('objective')} (Suspected vision). Sentry: {macro.get('primary_cliff')}"
+        else:
+            return
         self.chat_announcement_requested.emit(msg)
 
     def _toggle_mute_ui(self) -> None:
