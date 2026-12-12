@@ -18,7 +18,7 @@ def test_hero_database_loading():
     # Check Black hole cooldowns
     bh_cd_lvl1 = db.get_ability_cooldown("npc_dota_hero_enigma", "enigma_black_hole", level=1)
     bh_cd_lvl3 = db.get_ability_cooldown("npc_dota_hero_enigma", "enigma_black_hole", level=3)
-    assert bh_cd_lvl1 == 200
+    assert bh_cd_lvl1 == 180
     assert bh_cd_lvl3 == 160
 
     # Search

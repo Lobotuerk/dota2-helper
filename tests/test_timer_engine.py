@@ -99,18 +99,22 @@ def test_tormentor_tracking(qapp):
     torm_events = []
     engine.signals.tormentor_updated.connect(lambda side, rem, alive: torm_events.append((side, rem, alive)))
 
-    # Initial: Before 20:00 (1200s), Tormentor is not alive
-    engine.process_clock_time(1000)
-    assert torm_events[-1] == ("dire", 200, False)
+    # Initial: Before 15:00 (900s), Tormentor is not alive (Patch 7.38+)
+    engine.process_clock_time(800)
+    assert torm_events[-1][1] == 100
+    assert torm_events[-1][2] is False
 
-    # At 1200s: Tormentor spawns
-    engine.process_clock_time(1200)
-    assert torm_events[-1] == ("dire", 0, True)
+    # At 900s (15:00): Single Tormentor spawns!
+    engine.process_clock_time(900)
+    assert torm_events[-1][1] == 0
+    assert torm_events[-1][2] is True
 
-    # Kill Radiant Tormentor at 1250s -> Respawns at 1850s (10 min)
-    engine.trigger_tormentor_death("radiant", 1250)
-    engine.process_clock_time(1300)
-    assert engine.radiant_torm_death == 1250
+    # Kill Tormentor at 1000s -> Respawns at 1600s (10 min)
+    engine.trigger_tormentor_death("single", 1000)
+    engine.process_clock_time(1100)
+    assert engine.tormentor_death_time == 1000
+    assert torm_events[-1][1] == 500
+    assert torm_events[-1][2] is False
 
 
 def test_cooldown_and_bkb_tracking(qapp):

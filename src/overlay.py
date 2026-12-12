@@ -291,16 +291,16 @@ class OverlayWindow(QWidget):
         rosh_layout.addWidget(self.btn_rosh_chat)
         obj_row.addWidget(self.rosh_frame)
 
-        # Tormentors
-        self.btn_rad_torm = QPushButton("Rad Torm", self)
-        self.btn_rad_torm.setStyleSheet("background: #162a1d; color: #4ade80; border-radius: 4px; padding: 4px 8px; font-size: 11px;")
-        self.btn_rad_torm.clicked.connect(lambda: self.engine.trigger_tormentor_death("radiant"))
-        obj_row.addWidget(self.btn_rad_torm)
+        # Tormentor (Patch 7.38+ Single Tormentor)
+        self.btn_torm = QPushButton("Torm (15:00)", self)
+        self.btn_torm.setToolTip("Click to mark Tormentor slain (Spawns at 15:00, 10 min respawn)")
+        self.btn_torm.setStyleSheet("background: #231934; color: #c084fc; border: 1px solid #9333ea; border-radius: 4px; padding: 4px 8px; font-size: 11px;")
+        self.btn_torm.clicked.connect(lambda: self.engine.trigger_tormentor_death())
+        obj_row.addWidget(self.btn_torm)
 
-        self.btn_dire_torm = QPushButton("Dire Torm", self)
-        self.btn_dire_torm.setStyleSheet("background: #2b1115; color: #f87171; border-radius: 4px; padding: 4px 8px; font-size: 11px;")
-        self.btn_dire_torm.clicked.connect(lambda: self.engine.trigger_tormentor_death("dire"))
-        obj_row.addWidget(self.btn_dire_torm)
+        # Aliases for backward compatibility
+        self.btn_rad_torm = self.btn_torm
+        self.btn_dire_torm = self.btn_torm
 
         frame_layout.addLayout(obj_row)
 

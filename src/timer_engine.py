@@ -68,10 +68,9 @@ class TimerEngine:
         self._roshan_max_alerted = False
 
         # Tormentor Tracking (killed_time)
-        self.radiant_torm_death: Optional[int] = None
-        self.dire_torm_death: Optional[int] = None
-        self._radiant_torm_alerted = False
-        self._dire_torm_alerted = False
+        self.roshan_kill_count: int = 0
+        self.tormentor_death_time: Optional[int] = None
+        self._tormentor_alerted: bool = False
 
         # Active Cooldowns: id -> dict
         # {id, hero_id, spell_name, total_duration, start_time, end_time, is_bkb, bkb_active_until, bkb_tier}
@@ -92,10 +91,28 @@ class TimerEngine:
         if state == "DOTA_GAMERULES_STATE_PRE_GAME":
             self.reset_all_timers()
 
+
+    @property
+    def radiant_torm_death(self):
+        return self.tormentor_death_time
+
+    @radiant_torm_death.setter
+    def radiant_torm_death(self, val):
+        self.tormentor_death_time = val
+
+    @property
+    def dire_torm_death(self):
+        return self.tormentor_death_time
+
+    @dire_torm_death.setter
+    def dire_torm_death(self, val):
+        self.tormentor_death_time = val
+
     def reset_all_timers(self) -> None:
         """Reset match-specific timer states."""
         self._last_alerted_occurrence.clear()
         self.roshan_death_time = None
+        self.roshan_kill_count = 0
         self.roshan_phase = RoshanPhase.ALIVE
         self._roshan_aegis_alerted = False
         self._roshan_min_alerted = False
@@ -168,6 +185,7 @@ class TimerEngine:
         if clock_time is None:
             clock_time = self.current_clock_time
 
+        self.roshan_kill_count += 1
         self.roshan_death_time = clock_time
         self._roshan_aegis_alerted = False
         self._roshan_min_alerted = False
@@ -178,6 +196,7 @@ class TimerEngine:
     def reset_roshan(self) -> None:
         """Reset Roshan status back to alive."""
         self.roshan_death_time = None
+        self.roshan_kill_count = 0
         self.roshan_phase = RoshanPhase.ALIVE
         self.signals.roshan_updated.emit(RoshanPhase.ALIVE.value, 0, "Roshan Alive")
 
@@ -187,15 +206,21 @@ class TimerEngine:
             return
 
         death = self.roshan_death_time
-        aegis_exp = death + 300       # 5 minutes
-        rosh_min = death + 480        # 8 minutes
-        rosh_max = death + 660        # 11 minutes
+        aegis_exp = death + 300  # 5 minutes
+
+        # Patch 7.42 Roshan scaling respawn window (-1 min per kill down to 5-8 min)
+        k_offset = min(180, max(0, (self.roshan_kill_count - 1) * 60))
+        rosh_min = death + (480 - k_offset)
+        rosh_max = death + (660 - k_offset)
+
+        minute = max(0, clock_time // 60)
+        is_daytime = (minute // 5) % 2 == 0
+        pit_loc = "South Pit" if is_daytime else "North Pit"
 
         if clock_time < aegis_exp:
             self.roshan_phase = RoshanPhase.AEGIS_ACTIVE
             rem = aegis_exp - clock_time
-            display = f"Aegis: {format_time_minutes_seconds(rem)}"
-            # Aegis expiry warning at 30 seconds before
+            display = f"Aegis: {format_time_minutes_seconds(rem)} ({pit_loc})"
             if rem <= 30 and not self._roshan_aegis_alerted:
                 self._roshan_aegis_alerted = True
                 self.signals.audio_alert.emit("Aegis Expiring", "audio/Roshan.mp3", True)
@@ -203,19 +228,19 @@ class TimerEngine:
         elif clock_time < rosh_min:
             self.roshan_phase = RoshanPhase.DEAD
             rem = rosh_min - clock_time
-            display = f"Min: {format_time_minutes_seconds(rem)}"
+            display = f"Min: {format_time_minutes_seconds(rem)} ({pit_loc})"
 
         elif clock_time < rosh_max:
             self.roshan_phase = RoshanPhase.SPAWN_WINDOW
             rem = rosh_max - clock_time
-            display = f"Max: {format_time_minutes_seconds(rem)}"
+            display = f"Max: {format_time_minutes_seconds(rem)} ({pit_loc})"
             if not self._roshan_min_alerted:
                 self._roshan_min_alerted = True
                 self.signals.audio_alert.emit("Roshan Can Spawn", "audio/Roshan.mp3", True)
 
         else:
             self.roshan_phase = RoshanPhase.RESPAWNED
-            display = "Roshan Up!"
+            display = f"Roshan Up! ({pit_loc})"
             if not self._roshan_max_alerted:
                 self._roshan_max_alerted = True
                 self.signals.audio_alert.emit("Roshan Guaranteed Up", "audio/Roshan.mp3", True)
@@ -224,70 +249,65 @@ class TimerEngine:
         self.signals.roshan_updated.emit(self.roshan_phase.value, remaining_sec, display)
 
     def format_roshan_chat_announcement(self) -> str:
-        """Format an informative team chat message for Roshan timings."""
+        """Format an informative team chat message for Roshan timings (Patch 7.42 scaling)."""
         if self.roshan_death_time is None:
             return "Roshan is alive."
 
         death = self.roshan_death_time
         aegis = death + 300
-        min_respawn = death + 480
-        max_respawn = death + 660
+        k_offset = min(180, max(0, (self.roshan_kill_count - 1) * 60))
+        min_respawn = death + (480 - k_offset)
+        max_respawn = death + (660 - k_offset)
 
+        minute = max(0, self.current_clock_time // 60)
+        is_daytime = (minute // 5) % 2 == 0
+        pit = "South" if is_daytime else "North"
+
+        kill_info = f"(#{self.roshan_kill_count}, {pit})" if self.roshan_kill_count > 0 else f"({pit})"
         return (
-            f"Rosh dead: {format_time_minutes_seconds(death)} | "
+            f"Rosh dead: {format_time_minutes_seconds(death)} {kill_info} | "
             f"Aegis exp: {format_time_minutes_seconds(aegis)} | "
             f"Rosh respawn: {format_time_minutes_seconds(min_respawn)} - {format_time_minutes_seconds(max_respawn)}"
         )
 
     # -------------------------------------------------------------------------
-    # Tormentors Tracker
+    # Tormentor Tracker (Patch 7.38+ Single Tormentor, Spawns at 15:00)
     # -------------------------------------------------------------------------
-    def trigger_tormentor_death(self, side: str, clock_time: Optional[int] = None) -> None:
-        """Mark Radiant or Dire Tormentor killed."""
+    def trigger_tormentor_death(self, side: str = "single", clock_time = None) -> None:
+        """Mark Single Tormentor killed at current or specified clock time."""
         if clock_time is None:
             clock_time = self.current_clock_time
 
-        side = side.lower()
-        if side == "radiant":
-            self.radiant_torm_death = clock_time
-            self._radiant_torm_alerted = False
-        else:
-            self.dire_torm_death = clock_time
-            self._dire_torm_alerted = False
-
+        self.tormentor_death_time = clock_time
+        self._tormentor_alerted = False
         self._evaluate_tormentors(clock_time)
+        logger.info(f"Tormentor death recorded at clock time: {format_time_minutes_seconds(clock_time)}")
+
+    def _get_active_tormentor_pit(self, clock_time: int) -> str:
+        """Patch 7.38+: Single Tormentor shifts opposite to Roshan on Day/Night transitions."""
+        minute = max(0, clock_time // 60)
+        is_daytime = (minute // 5) % 2 == 0
+        return "dire" if is_daytime else "radiant"
 
     def _evaluate_tormentors(self, clock_time: int) -> None:
-        torm_respawn_duration = 600  # 10 minutes
+        torm_spawn_time = 900       # 15:00 (Patch 7.38+)
+        torm_respawn_duration = 600 # 10 minutes
+        active_pit = self._get_active_tormentor_pit(clock_time)
 
-        # Radiant
-        if self.radiant_torm_death is None:
-            # First spawns at 20:00 (1200s)
-            rem = max(0, 1200 - clock_time) if clock_time < 1200 else 0
-            is_alive = clock_time >= 1200
-            self.signals.tormentor_updated.emit("radiant", rem, is_alive)
+        if self.tormentor_death_time is None:
+            rem = max(0, torm_spawn_time - clock_time) if clock_time < torm_spawn_time else 0
+            is_alive = clock_time >= torm_spawn_time
         else:
-            respawn_time = self.radiant_torm_death + torm_respawn_duration
+            respawn_time = self.tormentor_death_time + torm_respawn_duration
             rem = max(0, respawn_time - clock_time)
-            is_alive = rem == 0
-            if rem <= 60 and rem > 0 and not self._radiant_torm_alerted:
-                self._radiant_torm_alerted = True
-                self.signals.audio_alert.emit("Radiant Tormentor", "audio/Radiant Tormentor.mp3", True)
-            self.signals.tormentor_updated.emit("radiant", rem, is_alive)
+            is_alive = (rem == 0)
 
-        # Dire
-        if self.dire_torm_death is None:
-            rem = max(0, 1200 - clock_time) if clock_time < 1200 else 0
-            is_alive = clock_time >= 1200
-            self.signals.tormentor_updated.emit("dire", rem, is_alive)
-        else:
-            respawn_time = self.dire_torm_death + torm_respawn_duration
-            rem = max(0, respawn_time - clock_time)
-            is_alive = rem == 0
-            if rem <= 60 and rem > 0 and not self._dire_torm_alerted:
-                self._dire_torm_alerted = True
-                self.signals.audio_alert.emit("Dire Tormentor", "audio/Dire Tormentor.mp3", True)
-            self.signals.tormentor_updated.emit("dire", rem, is_alive)
+        if rem <= 60 and rem > 0 and not self._tormentor_alerted:
+            self._tormentor_alerted = True
+            pit_name = "North (Dire)" if active_pit == "dire" else "South (Radiant)"
+            self.signals.audio_alert.emit(f"Tormentor ({pit_name})", "audio/Radiant Tormentor.mp3", True)
+
+        self.signals.tormentor_updated.emit(active_pit, rem, is_alive)
 
     # -------------------------------------------------------------------------
     # Big Cooldowns, BKBs & Buybacks
@@ -307,15 +327,12 @@ class TimerEngine:
         bkb_active_until = None
         bkb_tier = None
         if is_bkb:
-            # BKB duration decreases with each use: 9 -> 8 -> 7 -> 6
             current_tier = self.hero_bkb_tiers.get(hero_id, 9)
             duration = current_tier
-            # Update tier for next time
             next_tier = max(6, current_tier - 1)
             self.hero_bkb_tiers[hero_id] = next_tier
             bkb_tier = current_tier
             bkb_active_until = start_time + duration
-            # BKB cooldown is 90s after activation
             end_time = start_time + cooldown_seconds
         else:
             end_time = start_time + cooldown_seconds

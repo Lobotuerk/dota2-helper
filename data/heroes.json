@@ -7,7 +7,11 @@
         {
           "id": "enigma_black_hole",
           "name": "Black Hole",
-          "cooldowns": [200, 180, 160],
+          "cooldowns": [
+            180,
+            170,
+            160
+          ],
           "default_cooldown": 160,
           "is_ultimate": true
         }
@@ -20,7 +24,11 @@
         {
           "id": "tidehunter_ravage",
           "name": "Ravage",
-          "cooldowns": [150, 150, 150],
+          "cooldowns": [
+            150,
+            150,
+            150
+          ],
           "default_cooldown": 150,
           "is_ultimate": true
         }
@@ -33,7 +41,11 @@
         {
           "id": "faceless_void_chronosphere",
           "name": "Chronosphere",
-          "cooldowns": [160, 150, 140],
+          "cooldowns": [
+            160,
+            150,
+            140
+          ],
           "default_cooldown": 140,
           "is_ultimate": true
         }
@@ -46,8 +58,12 @@
         {
           "id": "silencer_global_silence",
           "name": "Global Silence",
-          "cooldowns": [130, 130, 130],
-          "default_cooldown": 130,
+          "cooldowns": [
+            130,
+            115,
+            100
+          ],
+          "default_cooldown": 100,
           "is_ultimate": true
         }
       ]
@@ -59,8 +75,12 @@
         {
           "id": "magnataur_reverse_polarity",
           "name": "Reverse Polarity",
-          "cooldowns": [130, 130, 130],
-          "default_cooldown": 130,
+          "cooldowns": [
+            115,
+            115,
+            115
+          ],
+          "default_cooldown": 115,
           "is_ultimate": true
         }
       ]
@@ -72,8 +92,12 @@
         {
           "id": "doom_bringer_doom",
           "name": "Doom",
-          "cooldowns": [140, 140, 140],
-          "default_cooldown": 140,
+          "cooldowns": [
+            140,
+            130,
+            120
+          ],
+          "default_cooldown": 120,
           "is_ultimate": true
         }
       ]
@@ -85,8 +109,12 @@
         {
           "id": "warlock_rain_of_chaos",
           "name": "Chaotic Offering",
-          "cooldowns": [170, 170, 170],
-          "default_cooldown": 170,
+          "cooldowns": [
+            165,
+            165,
+            165
+          ],
+          "default_cooldown": 165,
           "is_ultimate": true
         }
       ]
@@ -98,7 +126,11 @@
         {
           "id": "disruptor_static_storm",
           "name": "Static Storm",
-          "cooldowns": [90, 80, 70],
+          "cooldowns": [
+            90,
+            80,
+            70
+          ],
           "default_cooldown": 70,
           "is_ultimate": true
         }
@@ -111,8 +143,12 @@
         {
           "id": "mars_arena_of_blood",
           "name": "Arena of Blood",
-          "cooldowns": [90, 90, 90],
-          "default_cooldown": 90,
+          "cooldowns": [
+            105,
+            95,
+            85
+          ],
+          "default_cooldown": 85,
           "is_ultimate": true
         }
       ]
@@ -124,7 +160,11 @@
         {
           "id": "winter_wyvern_winters_curse",
           "name": "Winter's Curse",
-          "cooldowns": [85, 80, 75],
+          "cooldowns": [
+            85,
+            80,
+            75
+          ],
           "default_cooldown": 75,
           "is_ultimate": true
         }
@@ -137,7 +177,11 @@
         {
           "id": "treant_overgrowth",
           "name": "Overgrowth",
-          "cooldowns": [100, 100, 100],
+          "cooldowns": [
+            100,
+            100,
+            100
+          ],
           "default_cooldown": 100,
           "is_ultimate": true
         }
@@ -150,7 +194,11 @@
         {
           "id": "shadow_shaman_mass_serpent_ward",
           "name": "Mass Serpent Ward",
-          "cooldowns": [130, 120, 110],
+          "cooldowns": [
+            130,
+            120,
+            110
+          ],
           "default_cooldown": 110,
           "is_ultimate": true
         }
@@ -163,8 +211,12 @@
         {
           "id": "death_prophet_exorcism",
           "name": "Exorcism",
-          "cooldowns": [145, 145, 145],
-          "default_cooldown": 145,
+          "cooldowns": [
+            145,
+            135,
+            125
+          ],
+          "default_cooldown": 125,
           "is_ultimate": true
         }
       ]
@@ -176,7 +228,11 @@
         {
           "id": "lion_finger_of_death",
           "name": "Finger of Death",
-          "cooldowns": [140, 110, 80],
+          "cooldowns": [
+            140,
+            110,
+            80
+          ],
           "default_cooldown": 80,
           "is_ultimate": true
         }
@@ -189,7 +245,11 @@
         {
           "id": "lina_laguna_blade",
           "name": "Laguna Blade",
-          "cooldowns": [70, 60, 50],
+          "cooldowns": [
+            70,
+            60,
+            50
+          ],
           "default_cooldown": 50,
           "is_ultimate": true
         }
@@ -202,7 +262,11 @@
         {
           "id": "necrolyte_reapers_scythe",
           "name": "Reaper's Scythe",
-          "cooldowns": [120, 120, 120],
+          "cooldowns": [
+            120,
+            120,
+            120
+          ],
           "default_cooldown": 120,
           "is_ultimate": true
         }
@@ -215,7 +279,11 @@
         {
           "id": "ancient_apparition_ice_blast",
           "name": "Ice Blast",
-          "cooldowns": [60, 50, 40],
+          "cooldowns": [
+            60,
+            50,
+            40
+          ],
           "default_cooldown": 40,
           "is_ultimate": true
         }
@@ -228,7 +296,11 @@
         {
           "id": "queenofpain_sonic_wave",
           "name": "Sonic Wave",
-          "cooldowns": [110, 100, 90],
+          "cooldowns": [
+            110,
+            100,
+            90
+          ],
           "default_cooldown": 90,
           "is_ultimate": true
         }
@@ -241,7 +313,11 @@
         {
           "id": "phoenix_supernova",
           "name": "Supernova",
-          "cooldowns": [120, 120, 120],
+          "cooldowns": [
+            120,
+            120,
+            120
+          ],
           "default_cooldown": 120,
           "is_ultimate": true
         }
@@ -254,7 +330,11 @@
         {
           "id": "witch_doctor_death_ward",
           "name": "Death Ward",
-          "cooldowns": [100, 80, 60],
+          "cooldowns": [
+            100,
+            80,
+            60
+          ],
           "default_cooldown": 60,
           "is_ultimate": true
         }
@@ -267,7 +347,11 @@
         {
           "id": "puck_dream_coil",
           "name": "Dream Coil",
-          "cooldowns": [80, 75, 70],
+          "cooldowns": [
+            80,
+            75,
+            70
+          ],
           "default_cooldown": 70,
           "is_ultimate": true
         }
@@ -280,7 +364,11 @@
         {
           "id": "earthshaker_echo_slam",
           "name": "Echo Slam",
-          "cooldowns": [150, 130, 110],
+          "cooldowns": [
+            150,
+            130,
+            110
+          ],
           "default_cooldown": 110,
           "is_ultimate": true
         }
@@ -293,7 +381,11 @@
         {
           "id": "kunkka_ghostship",
           "name": "Ghostship",
-          "cooldowns": [80, 70, 60],
+          "cooldowns": [
+            80,
+            70,
+            60
+          ],
           "default_cooldown": 60,
           "is_ultimate": true
         }
@@ -306,7 +398,11 @@
         {
           "id": "juggernaut_omni_slash",
           "name": "Omnislash",
-          "cooldowns": [130, 130, 130],
+          "cooldowns": [
+            130,
+            130,
+            130
+          ],
           "default_cooldown": 130,
           "is_ultimate": true
         }
@@ -319,7 +415,11 @@
         {
           "id": "weaver_time_lapse",
           "name": "Time Lapse",
-          "cooldowns": [70, 55, 40],
+          "cooldowns": [
+            70,
+            55,
+            40
+          ],
           "default_cooldown": 40,
           "is_ultimate": true
         }
@@ -332,7 +432,11 @@
         {
           "id": "slark_shadow_dance",
           "name": "Shadow Dance",
-          "cooldowns": [75, 65, 55],
+          "cooldowns": [
+            75,
+            65,
+            55
+          ],
           "default_cooldown": 55,
           "is_ultimate": true
         }
@@ -345,7 +449,11 @@
         {
           "id": "pudge_dismember",
           "name": "Dismember",
-          "cooldowns": [30, 27, 24],
+          "cooldowns": [
+            30,
+            27,
+            24
+          ],
           "default_cooldown": 24,
           "is_ultimate": true
         }
@@ -358,14 +466,22 @@
         {
           "id": "invoker_sun_strike",
           "name": "Cataclysm / Sun Strike",
-          "cooldowns": [90, 90, 90],
+          "cooldowns": [
+            90,
+            90,
+            90
+          ],
           "default_cooldown": 90,
           "is_ultimate": true
         },
         {
           "id": "invoker_chaos_meteor",
           "name": "Chaos Meteor",
-          "cooldowns": [55, 55, 55],
+          "cooldowns": [
+            55,
+            55,
+            55
+          ],
           "default_cooldown": 55,
           "is_ultimate": false
         }
@@ -378,7 +494,11 @@
         {
           "id": "sandking_epicenter",
           "name": "Epicenter",
-          "cooldowns": [120, 110, 100],
+          "cooldowns": [
+            120,
+            110,
+            100
+          ],
           "default_cooldown": 100,
           "is_ultimate": true
         }
@@ -391,7 +511,11 @@
         {
           "id": "beastmaster_primal_roar",
           "name": "Primal Roar",
-          "cooldowns": [90, 80, 70],
+          "cooldowns": [
+            90,
+            80,
+            70
+          ],
           "default_cooldown": 70,
           "is_ultimate": true
         }
@@ -404,7 +528,11 @@
         {
           "id": "sven_gods_strength",
           "name": "God's Strength",
-          "cooldowns": [110, 110, 110],
+          "cooldowns": [
+            110,
+            110,
+            110
+          ],
           "default_cooldown": 110,
           "is_ultimate": true
         }
@@ -417,7 +545,11 @@
         {
           "id": "skeleton_king_reincarnation",
           "name": "Reincarnation",
-          "cooldowns": [180, 150, 120],
+          "cooldowns": [
+            180,
+            150,
+            120
+          ],
           "default_cooldown": 120,
           "is_ultimate": true
         }
@@ -430,7 +562,11 @@
         {
           "id": "omniknight_guardian_angel",
           "name": "Guardian Angel",
-          "cooldowns": [120, 110, 100],
+          "cooldowns": [
+            120,
+            110,
+            100
+          ],
           "default_cooldown": 100,
           "is_ultimate": true
         }
@@ -443,7 +579,11 @@
         {
           "id": "legion_commander_duel",
           "name": "Duel",
-          "cooldowns": [50, 50, 50],
+          "cooldowns": [
+            50,
+            50,
+            50
+          ],
           "default_cooldown": 50,
           "is_ultimate": true
         }
@@ -456,7 +596,11 @@
         {
           "id": "zuus_thundergods_wrath",
           "name": "Thundergod's Wrath",
-          "cooldowns": [130, 125, 120],
+          "cooldowns": [
+            130,
+            125,
+            120
+          ],
           "default_cooldown": 120,
           "is_ultimate": true
         }
@@ -469,7 +613,11 @@
         {
           "id": "nevermore_requiem",
           "name": "Requiem of Souls",
-          "cooldowns": [120, 110, 100],
+          "cooldowns": [
+            120,
+            110,
+            100
+          ],
           "default_cooldown": 100,
           "is_ultimate": true
         }
@@ -482,7 +630,11 @@
         {
           "id": "axe_culling_blade",
           "name": "Culling Blade",
-          "cooldowns": [100, 85, 70],
+          "cooldowns": [
+            100,
+            85,
+            70
+          ],
           "default_cooldown": 70,
           "is_ultimate": true
         }
@@ -495,7 +647,11 @@
         {
           "id": "snapfire_mortimer_kisses",
           "name": "Mortimer Kisses",
-          "cooldowns": [120, 110, 100],
+          "cooldowns": [
+            120,
+            110,
+            100
+          ],
           "default_cooldown": 100,
           "is_ultimate": true
         }
@@ -508,7 +664,11 @@
         {
           "id": "dawnbreaker_solar_guardian",
           "name": "Solar Guardian",
-          "cooldowns": [120, 110, 100],
+          "cooldowns": [
+            120,
+            110,
+            100
+          ],
           "default_cooldown": 100,
           "is_ultimate": true
         }
@@ -521,7 +681,11 @@
         {
           "id": "muerta_pierce_the_veil",
           "name": "Pierce the Veil",
-          "cooldowns": [75, 60, 45],
+          "cooldowns": [
+            75,
+            60,
+            45
+          ],
           "default_cooldown": 45,
           "is_ultimate": true
         }
@@ -534,7 +698,11 @@
         {
           "id": "primal_beast_pulverize",
           "name": "Pulverize",
-          "cooldowns": [40, 36, 32],
+          "cooldowns": [
+            40,
+            36,
+            32
+          ],
           "default_cooldown": 32,
           "is_ultimate": true
         }
@@ -547,7 +715,11 @@
         {
           "id": "marci_unleash",
           "name": "Unleash",
-          "cooldowns": [100, 80, 60],
+          "cooldowns": [
+            100,
+            80,
+            60
+          ],
           "default_cooldown": 60,
           "is_ultimate": true
         }
@@ -560,7 +732,11 @@
         {
           "id": "kez_raptor_dance",
           "name": "Raptor Dance",
-          "cooldowns": [100, 80, 60],
+          "cooldowns": [
+            100,
+            80,
+            60
+          ],
           "default_cooldown": 60,
           "is_ultimate": true
         }
@@ -573,7 +749,11 @@
         {
           "id": "ringmaster_wheel_of_wonder",
           "name": "Wheel of Wonder",
-          "cooldowns": [90, 80, 70],
+          "cooldowns": [
+            90,
+            80,
+            70
+          ],
           "default_cooldown": 70,
           "is_ultimate": true
         }
@@ -585,7 +765,12 @@
       "id": "item_black_king_bar",
       "name": "Black King Bar",
       "cooldown": 90,
-      "durations": [9, 8, 7, 6],
+      "durations": [
+        9,
+        8,
+        7,
+        6
+      ],
       "is_bkb": true
     },
     {
