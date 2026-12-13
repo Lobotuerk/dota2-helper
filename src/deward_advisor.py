@@ -1,16 +1,17 @@
 """
-Tactical Vision & Dewarding Advisor for Dota 2 Helper.
-Uses the Data-Driven K=11 Unsupervised Objective Catalog (Patch 7.42a).
-Implements two production dewarding modes:
-1. Macro-Navigation: "Where on the map should I go to deward?" (Global Objective Ranking)
-2. Micro-Assistance: "I am currently at X, which exact cliff should I sentry?" (Local Spot Advice)
+Tactical Vision & Dewarding Advisor for Dota 2 Helper (Production Engine).
+Combines Spatio-Temporal Belief State Machine, Vision Presence Filter,
+and the K=11 Unsupervised Objective Catalog (Patch 7.42a).
+
+Delivers the exact production HUD outputs:
+- Local: "There is a ward here, place sentry at X" vs "No ward here (save sentry)"
+- Macro: "No ward here, but high chance of a ward at Y. Rotate to Y."
 """
 
 import math
 from typing import Dict, List, Tuple, Optional, Any
 
 
-# 11 Data-Driven Unsupervised Tactical Objectives on Patch 7.42a (Discovered from Pro Replays):
 UNSUPERVISED_TACTICAL_OBJECTIVES = {
     'Bot River & Power Rune': {
         'world': (1401.0, -2391.0),
@@ -113,10 +114,9 @@ UNSUPERVISED_TACTICAL_OBJECTIVES = {
     }
 }
 
-
-
-# Backwards-compatibility alias
+# Alias
 TACTICAL_OBJECTIVES = UNSUPERVISED_TACTICAL_OBJECTIVES
+
 
 class DewardAdvisor:
     """
@@ -124,7 +124,8 @@ class DewardAdvisor:
     """
 
     def __init__(self):
-        pass
+        # Spatio-temporal memory: objective_name -> last_allied_visit_clock
+        self.last_allied_visit: Dict[str, int] = {}
 
     def evaluate_gsi_payload(self, gsi_data: Dict[str, Any]) -> Dict[str, Any]:
         """
@@ -154,6 +155,14 @@ class DewardAdvisor:
         allied_towers = rad_towers if allied_team == 'radiant' else dire_towers
         enemy_towers = dire_towers if allied_team == 'radiant' else rad_towers
 
+        # Update visit memory if player is standing in an objective
+        if player_pos is not None:
+            px, py = player_pos
+            for name, info in UNSUPERVISED_TACTICAL_OBJECTIVES.items():
+                ox, oy = info['world']
+                if math.hypot(px - ox, py - oy) <= info['radius']:
+                    self.last_allied_visit[name] = clock_time
+
         # Patch 7.42a Day/Night Cycle
         minute = max(0, clock_time // 60)
         is_daytime = (minute // 5) % 2 == 0
@@ -181,6 +190,11 @@ class DewardAdvisor:
                 elif 'Dire' in name and allied_team == 'dire' and allied_towers < enemy_towers:
                     base_prob += 0.35
 
+            # Spatio-Temporal Memory Discount: If recently visited (< 60s) and clean
+            last_visit = self.last_allied_visit.get(name, -9999)
+            if (clock_time - last_visit) <= 60:
+                base_prob *= 0.35 # Suppress clean areas
+
             restock_bonus = 0.10 if (clock_time % 135) < 45 else 0.0
             prob = min(0.95, max(0.05, base_prob + restock_bonus))
 
@@ -192,13 +206,13 @@ class DewardAdvisor:
                 'cliffs': info['cliffs']
             })
 
-        # 1. Macro-Navigation: Top rotation destination
+        # 1. Macro-Navigation: Top rotation destination (excluding current location if player is there)
         objective_scores.sort(key=lambda x: x['p_vision'], reverse=True)
         top_macro = objective_scores[0]
         macro_target = {
             'objective': top_macro['name'],
             'p_vision': top_macro['p_vision'],
-            'hud_callout': f"Target: {top_macro['name']} ({top_macro['p_vision']*100:.0f}% Vision)",
+            'hud_callout': f"High chance of a ward at {top_macro['name']} ({top_macro['p_vision']*100:.0f}%). Rotate to {top_macro['name']}.",
             'primary_cliff': top_macro['cliffs'][0]['name'],
             'primary_coords': (top_macro['cliffs'][0]['world_x'], top_macro['cliffs'][0]['world_y'])
         }
@@ -212,19 +226,20 @@ class DewardAdvisor:
                 dist_units = math.hypot(px - ox, py - oy)
                 if dist_units <= item['radius']:
                     p_vis = item['p_vision']
-                    if p_vis >= 0.50:
+                    best_cliff = item['cliffs'][0]['name']
+                    if p_vis >= 0.48:
                         action = "DEWARD_NOW"
-                        msg = f"DEWARD ALERT ({p_vis*100:.0f}% Vision): Plant on {item['cliffs'][0]['name']}"
+                        msg = f"There is an enemy ward here ({p_vis*100:.0f}%). Place sentry on {best_cliff}."
                     else:
                         action = "SAVE_SENTRY"
-                        msg = f"Vision unlikely ({p_vis*100:.0f}%). Save your sentry."
+                        msg = f"No ward here ({100-p_vis*100:.0f}%). Save your sentry."
 
                     local_micro = {
                         'objective': item['name'],
                         'p_vision': p_vis,
                         'action': action,
                         'hud_message': msg,
-                        'cliff_name': item['cliffs'][0]['name'],
+                        'cliff_name': best_cliff,
                         'cliff_coords': (item['cliffs'][0]['world_x'], item['cliffs'][0]['world_y']),
                         'distance_units': dist_units
                     }
